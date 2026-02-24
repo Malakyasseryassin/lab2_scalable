@@ -34,6 +34,17 @@ public class UserController {
         return userService.getAllUsers();
     }
 
+    @GetMapping("/me")
+    public User getCurrentUser() {
+        // Dummy user for now
+        User dummyUser = new User();
+        dummyUser.setId("me");
+        dummyUser.setName("John Doe");
+        dummyUser.setEmail("john.doe@example.com");
+
+        return dummyUser;
+    }
+
     @GetMapping("/{id}")
     public Optional<User> getUserById(@PathVariable String id) throws ResponseStatusException {
         return userService.getUserById(id);
